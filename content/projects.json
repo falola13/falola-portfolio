@@ -1,6 +1,29 @@
 {
   "items": [
     {
+      "name": "Amorae",
+      "tagline": "Next.js · Go · PostgreSQL · AI-enabled PWA",
+      "description": "A private, mobile-first progressive web app for couples to plan, connect and build shared routines. A Next.js frontend and modular Go API support secure partner pairing, weekly prayer routines, shared events, goals, challenges and journaling. AI assistance is integrated into the product through structured, validated responses rather than unrestricted chat.",
+      "highlights": [
+        "Next.js App Router with a same-origin backend-for-frontend, React Query, and a modular Go API backed by PostgreSQL",
+        "Secure account sessions, invitation-based couple pairing, and permission-scoped shared resources",
+        "Installable PWA with offline write handling and Web Push reminders delivered by a Go background worker",
+        "Groq-backed AI for contextual prayer suggestions, personalised challenge ideas and semantic feedback on daily-question guesses",
+        "Validates structured model output and limits context sent to AI providers; automated tests cover model parsing and service rules"
+      ],
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Go",
+        "PostgreSQL",
+        "Groq",
+        "Web Push",
+        "Docker"
+      ],
+      "repoUrl": "https://github.com/falola13/amorae",
+      "resumeDescription": "Built a full-stack couples PWA with Next.js, Go and PostgreSQL: secure partner pairing, shared events and goals, weekly routines, offline write handling and Web Push. Integrated Groq-backed prayer suggestions, personalised challenges and semantic feedback on daily-question guesses, with structured output validation."
+    },
+    {
       "name": "ledgerpay",
       "tagline": "Go · PostgreSQL · personal project",
       "description": "A payments API built around a double-entry ledger, to get the parts of money movement right that are invisible when they work and unrecoverable when they don't. Not production card rails — a study of the correctness patterns real payment systems depend on.",
@@ -19,7 +42,7 @@
       ],
       "repoUrl": "https://github.com/falola13/ledgerpay",
       "liveUrl": "https://ledgerpay-gold.vercel.app",
-      "resumeDescription": "Payments API built around a double-entry ledger: idempotent charge retries keyed on client tokens, a transactional outbox so no webhook is lost if the process dies mid-write, HMAC-signed delivery with retry and dead-letter handling, and overdraft protection enforced by row-level locking. Runs as five services under Docker Compose with CI on every push, plus a Next.js operations dashboard covered by Playwright tests."
+      "resumeDescription": "Double-entry payments API with idempotent charge retries, transactional outbox delivery, HMAC-signed webhooks with retry and dead-letter handling, and overdraft protection under row-level locking. Five Docker Compose services, CI, and a Next.js operations dashboard with Playwright tests."
     },
     {
       "name": "dispute-triage",
@@ -28,7 +51,7 @@
       "highlights": [
         "90 hand-written labelled disputes across six categories, with tests that fail if a class thins out or the deliberately ambiguous cases go missing",
         "Precision, recall and F1 implemented rather than imported, and macro-averaged — the rare classes are the expensive ones to get wrong",
-        "Off-format and unparseable answers are scored as wrong, never quietly dropped; only an exact label token is accepted",
+        "Unparseable answers count as misses; recoverable labels are scored for correctness, with format violations tracked separately",
         "Two prompt versions scored on the same set, with a diff that names the individual cases whose verdict moved",
         "A zero-cost keyword baseline runs in CI, so the harness and its regression gate are exercised on every push without credentials",
         "Paid runs estimate their spend up front and refuse to exceed a cap, and a failed sweep retries only the cases that failed"
@@ -39,7 +62,7 @@
         "pytest"
       ],
       "repoUrl": "https://github.com/falola13/dispute-triage",
-      "resumeDescription": "LLM classifier for payment disputes whose real subject is evaluation: 90 hand-written labelled cases across six categories, precision/recall/F1 implemented rather than imported, prompt versions scored against each other with a case-level diff, and a zero-cost keyword baseline that exercises the harness and its regression gate in CI on every push. Off-format answers count as wrong rather than being dropped, and paid runs estimate spend up front and refuse to exceed a cap. The strongest prompt reaches a perfect macro F1, reported as a saturated benchmark rather than a headline."
+      "resumeDescription": "LLM dispute classifier evaluated on 90 hand-written cases across six classes, with per-class metrics, prompt comparisons, a case-level diff and regression gates in CI. Unparseable answers count as misses; format violations are tracked separately. Macro F1 rose from 0.918 to 1.000 on the same development set, revealing benchmark saturation."
     }
   ]
 }

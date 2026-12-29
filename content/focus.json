@@ -12,8 +12,8 @@
     },
     {
       "label": "Evaluation over impressions",
-      "detail": "Working toward labelled evaluation sets, precision and recall reported per class, and prompt versions scored against each other rather than eyeballed. Calling a model is the easy half; proving its output is dependable is the part worth being good at.",
-      "status": "next"
+      "detail": "Built a labelled 90-case evaluation harness with per-class precision and recall, versioned prompts and regression checks. The next step is harder held-out cases that expose failures the current benchmark cannot distinguish.",
+      "status": "active"
     },
     {
       "label": "AI features in production products",
