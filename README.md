@@ -33,13 +33,13 @@ npm run build      # production build
 npm run start      # serve the production build
 npm run typecheck  # tsc --noEmit
 npm run lint       # eslint (flat config; `next lint` was removed in Next 16)
-npm run resume:pdf # build, render public/resume.pdf, check it for ATS-safety
+npm run resume:pdf # build, render all three PDFs, check them for ATS-safety
 ```
 
 ## Editing content
 
 Content is edited at [/admin](https://falola.is-a.dev/admin), a Keystatic admin
-that commits to `content/*.json`. A GitHub Action then rebuilds the résumé PDF.
+that commits to `content/*.json`. A GitHub Action then rebuilds and checks all three résumé PDFs. The shared experience and project facts are in content/roles.json and content/projects.json; tailored summaries, project selections and skill ordering are in content/resume-variants.json.
 Setup, permissions, and the ATS check are in [docs/ADMIN.md](docs/ADMIN.md).
 
 ## Environment
@@ -90,9 +90,9 @@ data/portfolio-data.ts    # Typed layer over content/; components import from he
 types/index.ts            # Content types
 keystatic.config.ts       # Admin schema; editorial rules appear as field help text
 scripts/
-├── resume-pdf.mjs        # Renders /resume to public/resume.pdf
+├── resume-pdf.mjs        # Renders the three résumé routes to PDFs
 └── check-resume-pdf.mjs  # Checks the PDF the way an ATS reads it
-public/resume.pdf         # Generated; never edit by hand
+public/resume*.pdf        # Generated; never edit by hand
 .github/workflows/
 └── resume-pdf.yml        # Rebuilds and checks the PDF when résumé content changes
 ```
@@ -113,8 +113,7 @@ public/resume.pdf         # Generated; never edit by hand
 - **Public pages are static.** Every page a visitor sees prerenders. The only
   server routes are the admin's (`/keystatic`, `/api/keystatic`), which is why
   this now needs a Node host (Vercel) rather than any static host.
-- **The résumé PDF can't drift.** It's rendered from `/resume` in CI and fails
-  the build if an ATS-style text extraction finds a problem.
+- **Three tailored résumés.** The selection page is `/resume`; frontend and applied-AI views are at `/resume/frontend` and `/resume/ai`. CI renders all three PDFs from the same content and rejects ATS extraction or page-count failures. The original `/resume.pdf` remains the full-stack download.
 - **Generated OG card.** `app/opengraph-image.tsx` builds the social card from
   the same data as the page, so the two can't drift. No remote fonts, so it
   builds offline.

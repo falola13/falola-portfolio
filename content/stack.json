@@ -17,7 +17,8 @@
         "React Native",
         "Redux Toolkit",
         "React Query",
-        "Tailwind CSS"
+        "Tailwind CSS",
+        "Zustand"
       ]
     },
     {
@@ -27,7 +28,9 @@
         "NestJS",
         "Supabase",
         "Express",
-        "REST APIs"
+        "REST APIs",
+        "TypeORM",
+        "Prisma"
       ]
     },
     {
@@ -47,11 +50,23 @@
       ]
     },
     {
-      "label": "AI (learning)",
+      "label": "Applied AI",
       "items": [
+        "LLM integration",
+        "Structured outputs",
+        "Prompt engineering",
+        "LLM evaluation",
         "Amazon Bedrock",
+        "Groq",
+        "LangChain",
+        "Gemini"
+      ]
+    },
+    {
+      "label": "In progress",
+      "items": [
         "RAG",
-        "Prompt engineering"
+        "AWS Generative AI"
       ]
     }
   ]

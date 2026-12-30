@@ -20,7 +20,6 @@ const root = process.cwd();
 const require = createRequire(import.meta.url);
 const PORT = Number(process.env.RESUME_PDF_PORT ?? 3939);
 const BASE = `http://127.0.0.1:${PORT}`;
-const OUT = path.join(root, "public", "resume.pdf");
 const READY_TIMEOUT_MS = 60_000;
 
 const readJson = async (file) =>
@@ -81,12 +80,12 @@ function contentDate() {
   return new Date(Date.UTC(2026, 0, 1));
 }
 
-async function render() {
-  const browser = await chromium.launch();
+async function render(variant) {
+  const browser = await chromium.launch(process.env.RESUME_CHROMIUM_MODULE ? await (async () => { const packaged = (await import(process.env.RESUME_CHROMIUM_MODULE)).default; return { executablePath: await packaged.executablePath(), args: packaged.args }; })() : {});
   try {
     const page = await browser.newPage({ colorScheme: "light" });
-    const res = await page.goto(`${BASE}/resume`, { waitUntil: "networkidle" });
-    if (!res || !res.ok()) throw new Error(`/resume returned ${res?.status()}`);
+    const res = await page.goto(`${BASE}${variant.route}`, { waitUntil: "networkidle" });
+    if (!res || !res.ok()) throw new Error(`${variant.route} returned ${res?.status()}`);
     await page.evaluate(() => document.fonts.ready);
     return await page.pdf({
       preferCSSPageSize: true, // A4 and margins come from the @page rule in globals.css
@@ -100,16 +99,16 @@ async function render() {
 }
 
 /** Document properties some applicant tracking systems read before the body text. */
-async function withMetadata(pdfBytes) {
+async function withMetadata(pdfBytes, variant) {
   const [profile, stack] = await Promise.all([
     readJson("profile.json"),
     readJson("stack.json"),
   ]);
   const doc = await PDFDocument.load(pdfBytes, { updateMetadata: false });
   const date = contentDate();
-  doc.setTitle(`${profile.name} — Résumé`, { showInWindowTitleBar: true });
+  doc.setTitle(`${profile.name} — ${variant.label} Résumé`, { showInWindowTitleBar: true });
   doc.setAuthor(profile.name);
-  doc.setSubject(`${profile.title} résumé`);
+  doc.setSubject(`${variant.title} résumé`);
   doc.setKeywords(stack.items.flatMap((group) => group.items));
   doc.setCreator("falola.is-a.dev");
   doc.setProducer("Chromium via Playwright");
@@ -122,9 +121,13 @@ async function withMetadata(pdfBytes) {
 const { server, ready } = startServer();
 try {
   await ready;
-  const pdf = await withMetadata(await render());
-  await writeFile(OUT, pdf);
-  console.log(`Wrote ${path.relative(root, OUT)} (${(pdf.length / 1024).toFixed(1)} KB)`);
+  const variants = await readJson("resume-variants.json");
+  for (const variant of Object.values(variants)) {
+    const out = path.join(root, "public", path.basename(variant.pdf));
+    const pdf = await withMetadata(await render(variant), variant);
+    await writeFile(out, pdf);
+    console.log(`Wrote ${path.relative(root, out)} (${(pdf.length / 1024).toFixed(1)} KB)`);
+  }
 } finally {
   server.kill();
 }

@@ -10,9 +10,9 @@
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
     "analyze": "ANALYZE=true next build",
-    "resume:pdf": "next build && node scripts/resume-pdf.mjs && node scripts/check-resume-pdf.mjs",
+    "resume:pdf": "next build && npm run resume:render && npm run resume:check",
     "resume:render": "node scripts/resume-pdf.mjs",
-    "resume:check": "node scripts/check-resume-pdf.mjs"
+    "resume:check": "node scripts/check-resume-pdf.mjs public/resume.pdf && node scripts/check-resume-pdf.mjs public/resume-frontend.pdf && node scripts/check-resume-pdf.mjs public/resume-ai.pdf"
   },
   "dependencies": {
     "@keystatic/core": "^0.6.9",

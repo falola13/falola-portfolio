@@ -1,6 +1,21 @@
 {
   "items": [
     {
+      "title": "Frontend, then Full-Stack Engineer (Contract)",
+      "company": "Finaive",
+      "location": "Lagos, NG / MD, USA",
+      "period": "Jan 2024 — Present",
+      "current": true,
+      "commitment": "~10 h/week",
+      "clients": [],
+      "bullets": [
+        "Expanded into full-stack delivery in July 2026, building PostgreSQL schema changes, Supabase edge functions and Next.js features for escrow workflows, buyer verification and adaptive dashboards.",
+        "Built the AI shopping assistant interface, including TrustScore-ranked seller cards, per-search credit billing, balance validation and clear error feedback.",
+        "Led frontend development from 2024: secure transaction flows, dispute and status tracking, a Vite-to-Next.js App Router migration and React Native improvements.",
+        "Implemented database migrations with rollback scripts to support safe schema changes."
+      ]
+    },
+    {
       "title": "Full-Stack Engineer (Contract)",
       "company": "RevStar Consulting",
       "location": "Tampa, FL",
@@ -10,9 +25,9 @@
         "RevHero"
       ],
       "bullets": [
-        "Delivered features end to end across frontend and backend layers within a cross-functional consulting team of engineers, AI engineers, and product managers.",
-        "Assigned to RevHero — continued the frontend work started under a direct contract, after the engagement moved onto RevStar.",
-        "Supported integration, testing, and release activities to keep production deployments stable."
+        "Continued the RevHero engagement after it transferred to RevStar Consulting, expanding from frontend engineering into full-stack delivery.",
+        "Built backend functionality and integrated frontend and backend features for RevHero in collaboration with engineers and product managers.",
+        "Contributed to AI-related product features and supported integration, testing and production releases."
       ]
     },
     {
@@ -23,10 +38,10 @@
       "current": false,
       "clients": [],
       "bullets": [
-        "Led a ground-up UI redesign, introducing a responsive design system that improved usability and accessibility.",
-        "Rebuilt the frontend on React, Next.js, and TypeScript — improving maintainability and cutting load times by over 25%.",
-        "Partnered with product managers and UX designers to align the visual direction with user feedback and business goals.",
-        "Engagement continued under RevStar Consulting from October 2025."
+        "Led the end-to-end redesign of RevHero's web application, replacing the original interface with a responsive, consistent design system.",
+        "Rebuilt the frontend using React, Next.js and TypeScript, reducing page load times by over 25%.",
+        "Resolved UI bugs and improved usability, accessibility and consistency across product modules in collaboration with product and UX teams.",
+        "Continued the engagement through RevStar Consulting from October 2025."
       ]
     },
     {
@@ -40,21 +55,6 @@
         "Set frontend development strategy, mentored 3 junior engineers, and enforced code-quality and performance standards.",
         "Spearheaded the core school management dashboard for administrators, teachers, and students — improving data retrieval time by 20%.",
         "Implemented state management with Redux Toolkit and React Query, reducing application re-renders by over 30%."
-      ]
-    },
-    {
-      "title": "Frontend, then Full-Stack Engineer (Contract)",
-      "company": "Finaive",
-      "location": "Lagos, NG / MD, USA",
-      "period": "Jan 2024 — Present",
-      "current": true,
-      "commitment": "~10 h/week",
-      "clients": [],
-      "bullets": [
-        "Work across the full stack since July 2026 — Postgres schema, Supabase edge functions, and the Next.js app — shipping features including service requirements agreed before payment rather than after, buyer Trust Profile verification, and dashboard rails that adapt to how experienced a buyer is.",
-        "Write and apply schema migrations paired with down-migrations, so changes ship with their rollback.",
-        "Built the interface for the platform's AI shopping assistant: TrustScore-ranked sellers returned as cards inside the chat, and per-search credit billing that shows the balance, warns before a new search is charged, handles an insufficient balance, and tells the buyer when a failed search wasn't charged.",
-        "Led frontend development from 2024 — secure transaction workflows, dispute and status tracking, the migration from Vite to the Next.js App Router, and complex UI and critical fixes on the React Native app."
       ]
     },
     {

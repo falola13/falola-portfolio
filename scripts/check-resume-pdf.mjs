@@ -20,9 +20,9 @@ const file = path.resolve(root, process.argv[2] ?? "public/resume.pdf");
 const readJson = async (name) =>
   JSON.parse(await readFile(path.join(root, "content", name), "utf8"));
 
-const [profile, contact, roles, stack, education, credentials] =
+const [profile, contact, roles, stack, education, credentials, variants] =
   await Promise.all(
-    ["profile", "contact", "roles", "stack", "education", "credentials"].map(
+    ["profile", "contact", "roles", "stack", "education", "credentials", "resume-variants"].map(
       (name) => readJson(`${name}.json`),
     ),
   );
@@ -32,6 +32,7 @@ const [profile, contact, roles, stack, education, credentials] =
 const bytes = await readFile(file);
 const pdf = await getDocument({ data: new Uint8Array(bytes), isEvalSupported: false }).promise;
 const meta = await pdf.getMetadata();
+const variant = Object.values(variants).find((v) => path.basename(v.pdf) === path.basename(file));
 
 // Structure is read from the catalog with pdf-lib: pdf.js's getMarkInfo()
 // doesn't return a plain object, so reading `.Marked` off it is always undefined.
@@ -127,6 +128,16 @@ check(FAIL, "No browser-stamped header or footer",
 check(FAIL, "Name is the first line", lines[0]?.text === profile.name,
   `first line is "${lines[0]?.text}"`);
 
+if (variant) {
+  check(FAIL, "Target title matches the selected résumé", lines[1]?.text === variant.title, `got "${lines[1]?.text}"`);
+  let previous = -1;
+  for (const name of variant.projectOrder) {
+    const at = lineIndex((line) => line.startsWith(name + " |"));
+    check(FAIL, `Targeted project: ${name}`, at > previous, "project is absent or out of order");
+    previous = at;
+  }
+}
+
 // 5. Contact details, in plain text.
 check(FAIL, "Email is extractable", has(contact.email), `"${contact.email}" not found`);
 if (contact.phone) {
@@ -178,7 +189,7 @@ const MONTH = "(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)";
 const RANGE = new RegExp(`^${MONTH} \\d{4} - (?:${MONTH} \\d{4}|Present)$`);
 let previousRole = -1;
 for (const role of roles.items) {
-  const titleAt = lineIndex((t) => t.startsWith(role.title));
+  const titleAt = lineIndex((t) => t.startsWith(role.title + " ") && new RegExp(`^${MONTH} \\d{4} - `).test(t.slice(role.title.length).trim()));
   check(FAIL, `Role title: ${role.title}`, titleAt !== -1, "not found at the start of a line");
   check(FAIL, `Company: ${role.company}`, has(role.company), "not found");
   if (titleAt !== -1) {
@@ -221,7 +232,7 @@ check(FAIL, "Tagged PDF", isTagged,
 check(WARN, "Document title set", Boolean(meta.info?.Title), "empty Title property");
 check(WARN, "Author set to your name", meta.info?.Author === profile.name,
   `Author is "${meta.info?.Author ?? ""}"`);
-check(WARN, "Two pages or fewer", pdf.numPages <= 2, `${pdf.numPages} pages`);
+check(FAIL, "Two pages or fewer", pdf.numPages <= 2, `${pdf.numPages} pages`);
 
 // --- report ------------------------------------------------------------------
 

@@ -28,6 +28,7 @@ on:
       - "scripts/resume-pdf.mjs"
       - "scripts/check-resume-pdf.mjs"
       - "package-lock.json"
+      - "package.json"
       - ".github/workflows/resume-pdf.yml"
   pull_request:
     paths:
@@ -41,6 +42,7 @@ on:
       - "scripts/resume-pdf.mjs"
       - "scripts/check-resume-pdf.mjs"
       - "package-lock.json"
+      - "package.json"
       - ".github/workflows/resume-pdf.yml"
   workflow_dispatch:
 
@@ -89,19 +91,22 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: resume-pdf
-          path: public/resume.pdf
+          path: |
+            public/resume.pdf
+            public/resume-frontend.pdf
+            public/resume-ai.pdf
           if-no-files-found: ignore
 
       - name: Commit the PDF if it changed
         if: github.event_name != 'pull_request'
         run: |
-          if git diff --quiet -- public/resume.pdf; then
+          git add public/resume.pdf public/resume-frontend.pdf public/resume-ai.pdf
+          if git diff --cached --quiet; then
             echo "Résumé PDF unchanged; nothing to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/resume.pdf
           git commit -m "chore(resume): regenerate résumé PDF"
           # Another commit may have landed while this ran.
           git pull --rebase origin main

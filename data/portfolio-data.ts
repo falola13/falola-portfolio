@@ -79,9 +79,8 @@ export const caseStudies: CaseStudy[] = items<CaseStudy>(caseStudiesJson).map(
  * delivery; this is what backs the engineering claims with something a reviewer
  * can check line by line instead of taking on trust.
  *
- * Two entries, deliberately: ledgerpay is the backend-correctness argument and
- * dispute-triage is the AI-engineering one. The move into AI is stated as intent
- * everywhere else on this page — this is the only place it is stated as code.
+ * The portfolio shows verified public projects. Each tailored résumé selects
+ * three of these by name in content/resume-variants.json.
  *
  * Every highlight below is verifiable in the repo — do not add one that isn't.
  */
@@ -90,7 +89,7 @@ export const openSourceProjects: OpenSourceProject[] =
 
 export const sideProjects: SideProject[] = items<SideProject>(sideProjectsJson);
 
-/** Roles are listed as stated on the résumé, most recent start date first. */
+/** Current role first, then past roles in reverse chronological order. */
 export const roles: Role[] = items<Role>(rolesJson).map((role) => ({
   ...role,
   clients: nonEmpty(role.clients),

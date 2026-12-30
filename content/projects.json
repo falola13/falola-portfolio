@@ -21,7 +21,7 @@
         "Docker"
       ],
       "repoUrl": "https://github.com/falola13/amorae",
-      "resumeDescription": "Built a full-stack couples PWA with Next.js, Go and PostgreSQL: secure partner pairing, shared events and goals, weekly routines, offline write handling and Web Push. Integrated Groq-backed prayer suggestions, personalised challenges and semantic feedback on daily-question guesses, with structured output validation."
+      "resumeDescription": "Full-stack couples PWA with secure pairing, shared events and goals, weekly routines, offline writes and Web Push. Integrated Groq-backed prayer suggestions, personalised challenges and semantic feedback with structured output validation."
     },
     {
       "name": "ledgerpay",
@@ -42,7 +42,7 @@
       ],
       "repoUrl": "https://github.com/falola13/ledgerpay",
       "liveUrl": "https://ledgerpay-gold.vercel.app",
-      "resumeDescription": "Double-entry payments API with idempotent charge retries, transactional outbox delivery, HMAC-signed webhooks with retry and dead-letter handling, and overdraft protection under row-level locking. Five Docker Compose services, CI, and a Next.js operations dashboard with Playwright tests."
+      "resumeDescription": "Double-entry payments API with idempotent charge retries, transactional outbox, signed webhooks with retry/dead-letter handling and overdraft protection under row-level locking. Docker Compose, CI and a Next.js operations dashboard with Playwright tests."
     },
     {
       "name": "dispute-triage",
@@ -62,7 +62,63 @@
         "pytest"
       ],
       "repoUrl": "https://github.com/falola13/dispute-triage",
-      "resumeDescription": "LLM dispute classifier evaluated on 90 hand-written cases across six classes, with per-class metrics, prompt comparisons, a case-level diff and regression gates in CI. Unparseable answers count as misses; format violations are tracked separately. Macro F1 rose from 0.918 to 1.000 on the same development set, revealing benchmark saturation."
+      "resumeDescription": "LLM dispute classifier and evaluation harness: 90 labelled cases across six classes, per-class precision/recall, prompt comparisons, case-level diffs and CI regression gates. Unparseable answers count as misses; format violations are separate. Development-set macro F1 improved from 0.918 to 1.000, exposing benchmark saturation."
+    },
+    {
+      "name": "Quorum",
+      "tagline": "Python · LangChain · Gemini · research assistant",
+      "description": "A CLI research assistant that searches multiple providers, extracts source content, and generates a source-linked answer with a review stage. The current implementation is a prototype with programmatic citation integrity checks and offline tests; it does not claim automated factual verification.",
+      "highlights": [
+        "Gemini via LangChain, with Tavily, Exa and DuckDuckGo search fallbacks",
+        "Source IDs, labelled snippet fallback and programmatic citation checks",
+        "Critic stage and offline tests for search/source selection, scraping and citation integrity"
+      ],
+      "stack": [
+        "Python",
+        "LangChain",
+        "Gemini",
+        "pytest"
+      ],
+      "repoUrl": "https://github.com/falola13/Quorum",
+      "resumeDescription": "Built a Python/LangChain CLI research assistant with Gemini, source-ID validation, Tavily/Exa/DuckDuckGo fallbacks and labelled snippet fallback. Added citation integrity checks, a critic stage and offline tests for source selection, scraping and citation handling."
+    },
+    {
+      "name": "TaskPulse",
+      "tagline": "Next.js · NestJS · PostgreSQL · productivity app",
+      "description": "A full-stack productivity app combining tasks, goals, focus sessions and streak analytics. Next.js frontend and separate NestJS backend implement OAuth, TOTP two-factor flows and a PostgreSQL data layer.",
+      "highlights": [
+        "Responsive dashboard with Pomodoro countdown, focus history, tasks, goals and streak analytics",
+        "React Query and Zustand for client data and state management",
+        "NestJS REST APIs, TypeORM/PostgreSQL, JWT, Google/GitHub OAuth and TOTP two-factor authentication"
+      ],
+      "stack": [
+        "Next.js",
+        "NestJS",
+        "PostgreSQL",
+        "TypeORM",
+        "React Query",
+        "Zustand"
+      ],
+      "repoUrl": "https://github.com/falola13/TaskPulse-frontend",
+      "resumeDescription": "Built a Next.js productivity dashboard with Pomodoro focus sessions and history, tasks, goals and streak analytics. Integrated NestJS/PostgreSQL APIs, React Query, Zustand, OAuth and TOTP two-factor flows. Backend: github.com/falola13/TaskPulse-backend."
+    },
+    {
+      "name": "APIHub",
+      "tagline": "NestJS · Prisma · PostgreSQL · API platform MVP",
+      "description": "An API-platform backend MVP with team access, API keys, usage tracking, simulated billing and webhook delivery. The repository demonstrates platform engineering patterns, not a production billing service.",
+      "highlights": [
+        "JWT-based team memberships, SHA-256 hashed API keys and per-plan request limits",
+        "Prisma/PostgreSQL usage analytics and simulated usage invoices",
+        "HMAC-signed webhooks with scheduled delivery retries"
+      ],
+      "stack": [
+        "NestJS",
+        "Prisma",
+        "PostgreSQL",
+        "TypeScript"
+      ],
+      "repoUrl": "https://github.com/falola13/apihub-backend",
+      "resumeDescription": "Built a NestJS API-platform backend MVP with JWT/team memberships, hashed API keys, per-plan request throttling, usage analytics, simulated usage billing and HMAC-signed webhook delivery with scheduled retries."
     }
   ]
 }

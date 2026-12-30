@@ -68,8 +68,8 @@
       "company": "RevHero",
       "title": "Ground-up UI redesign and frontend rearchitecture",
       "summary": "A revenue platform whose interface had outgrown its original structure.",
-      "contribution": "Led a full UI redesign and rebuilt the frontend on React, Next.js, and TypeScript — replacing ad-hoc styling with a responsive design system that improved usability and accessibility. Partnered with product and UX to keep the visual direction anchored to user feedback, and drove consistency across product modules.",
-      "role": "Frontend Engineer — direct, then via RevStar Consulting",
+      "contribution": "Led a complete web UI redesign and rebuilt the frontend in React, Next.js and TypeScript, reducing page load times by over 25%. Resolved UI bugs and improved usability, accessibility and design consistency. The engagement moved from a direct contract to RevStar Consulting, where I expanded into backend delivery and contributed to AI-related product features.",
+      "role": "Frontend Engineer, then Full-Stack Engineer via RevStar Consulting",
       "period": "Jun 2025 — Sep 2026",
       "stack": [
         "React",

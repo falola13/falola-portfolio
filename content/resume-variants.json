@@ -1,0 +1,73 @@
+{
+  "full-stack": {
+    "label": "Full-Stack Engineer",
+    "title": "Full-Stack Engineer",
+    "route": "/resume",
+    "pdf": "/resume.pdf",
+    "summary": null,
+    "skillOrder": [
+      "Languages",
+      "Frontend",
+      "Backend",
+      "Data",
+      "Platform",
+      "Applied AI",
+      "In progress"
+    ],
+    "projectOrder": [
+      "ledgerpay",
+      "Amorae",
+      "APIHub"
+    ],
+    "projectDescriptions": {}
+  },
+  "frontend": {
+    "label": "Frontend Engineer",
+    "title": "Frontend Engineer",
+    "route": "/resume/frontend",
+    "pdf": "/resume-frontend.pdf",
+    "summary": "Frontend engineer with five years of software development experience, specialising in React, Next.js, TypeScript and React Native. Led UI redesigns, design systems, performance improvements and production web and mobile delivery across fintech, edtech and SaaS. Mentored three engineers and bring full-stack experience to API integration and complex transaction workflows.",
+    "skillOrder": [
+      "Frontend",
+      "Languages",
+      "Backend",
+      "Data",
+      "Platform",
+      "Applied AI",
+      "In progress"
+    ],
+    "projectOrder": [
+      "Amorae",
+      "TaskPulse",
+      "ledgerpay"
+    ],
+    "projectDescriptions": {
+      "Amorae": "Designed and built an installable Next.js/TypeScript PWA with secure partner pairing, shared events and goals, weekly routines, offline writes and Web Push. Integrated AI-generated suggestions and semantic feedback into the product experience.",
+      "ledgerpay": "Built a Next.js operations dashboard with Playwright tests for a Go/PostgreSQL payments API featuring idempotent retries, signed webhooks and a transactional outbox."
+    }
+  },
+  "ai": {
+    "label": "AI-focused Software Engineer",
+    "title": "Software Engineer (Applied AI)",
+    "route": "/resume/ai",
+    "pdf": "/resume-ai.pdf",
+    "summary": "Software engineer with five years of experience and a statistics degree, focused on building AI-enabled products and evaluating LLM behaviour. Developed Groq-backed features with structured output validation, a Bedrock dispute-classification evaluation harness and an AI shopping assistant interface. Combines practical React/Next.js, Go, Python and PostgreSQL experience with prompt evaluation and CI regression testing.",
+    "skillOrder": [
+      "Applied AI",
+      "Languages",
+      "Backend",
+      "Data",
+      "Frontend",
+      "Platform",
+      "In progress"
+    ],
+    "projectOrder": [
+      "dispute-triage",
+      "Amorae",
+      "Quorum"
+    ],
+    "projectDescriptions": {
+      "Amorae": "Integrated Groq-backed contextual prayer suggestions, personalised challenges and semantic feedback on daily-question guesses into a Next.js/Go PWA. Validated structured model outputs, limited provider context and added automated model-parsing and service-rule tests."
+    }
+  }
+}

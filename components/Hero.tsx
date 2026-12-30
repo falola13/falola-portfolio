@@ -1,6 +1,5 @@
 import { ArrowDownRight, ArrowUpRight, FileText } from "lucide-react";
 import {
-  RESUME_FILENAME,
   contact,
   headlineMetrics,
   profile,
@@ -71,12 +70,11 @@ export function Hero() {
               />
             </a>
             <a
-              href={contact.resume}
-              download={RESUME_FILENAME}
+              href="/resume"
               className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-medium transition-colors duration-200 hover:border-border-strong hover:bg-surface"
             >
               <FileText className="size-4" strokeWidth={1.7} />
-              Résumé
+              Résumés
             </a>
 
             <span
