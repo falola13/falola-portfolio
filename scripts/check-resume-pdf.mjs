@@ -132,8 +132,15 @@ if (variant) {
   check(FAIL, "Target title matches the selected résumé", lines[1]?.text === variant.title, `got "${lines[1]?.text}"`);
   let previous = -1;
   for (const name of variant.projectOrder) {
-    const at = lineIndex((line) => line.startsWith(name + " |"));
-    check(FAIL, `Targeted project: ${name}`, at > previous, "project is absent or out of order");
+    // Chromium/pdf.js versions disagree about whether to keep a space before
+    // the vertical bar. Match the actual heading, not renderer-dependent spacing.
+    const at = lineIndex((line) => {
+      const separator = line.indexOf("|");
+      if (separator < 0) return false;
+      return line.slice(0, separator).replace(/\s/g, "").toLowerCase() === name.replace(/\s/g, "").toLowerCase();
+    });
+    check(FAIL, `Targeted project: ${name}`, at > previous,
+      `project is absent or out of order; extracted candidate: ${lines.find((line) => line.text.toLowerCase().includes(name.toLowerCase()))?.text ?? "none"}`);
     previous = at;
   }
 }
