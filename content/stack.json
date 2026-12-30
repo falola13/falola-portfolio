@@ -55,6 +55,7 @@
         "LLM integration",
         "Structured outputs",
         "Prompt engineering",
+        "Retrieval-augmented generation (RAG)",
         "LLM evaluation",
         "Amazon Bedrock",
         "Groq",
@@ -65,7 +66,6 @@
     {
       "label": "In progress",
       "items": [
-        "RAG",
         "AWS Generative AI"
       ]
     }

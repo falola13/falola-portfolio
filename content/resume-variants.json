@@ -51,7 +51,7 @@
     "title": "Software Engineer (Applied AI)",
     "route": "/resume/ai",
     "pdf": "/resume-ai.pdf",
-    "summary": "Software engineer with five years of experience and a statistics degree, focused on building AI-enabled products and evaluating LLM behaviour. Developed Groq-backed features with structured output validation, a Bedrock dispute-classification evaluation harness and an AI shopping assistant interface. Combines practical React/Next.js, Go, Python and PostgreSQL experience with prompt evaluation and CI regression testing.",
+    "summary": "Software engineer with five years of experience and a statistics degree, focused on building AI-enabled products and evaluating LLM behaviour. Developed Groq-backed features with structured output validation, a Bedrock dispute-classification evaluation harness and an AI shopping assistant interface. Combines practical React/Next.js, Go, Python and PostgreSQL experience with retrieval-augmented generation (RAG), prompt evaluation and CI regression testing.",
     "skillOrder": [
       "Applied AI",
       "Languages",

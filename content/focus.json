@@ -2,7 +2,7 @@
   "items": [
     {
       "label": "AWS generative AI certification",
-      "detail": "Working through the AWS generative AI certification track — foundation models, prompt engineering, retrieval-augmented generation, and the Bedrock service surface, alongside the AWS and Docker fundamentals that give it somewhere reliable to run.",
+      "detail": "Working through the AWS generative AI certification track, building on practical LLM integration, retrieval-augmented generation and evaluation experience alongside AWS and Docker fundamentals.",
       "status": "in-progress"
     },
     {
