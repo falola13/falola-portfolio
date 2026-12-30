@@ -232,13 +232,14 @@ html:has(.resume) body {
     break-inside: avoid;
   }
 
-  /*
-   * A role may continue onto the next page between bullets. Keeping each one
-   * whole left enough blank space at the foot of a page to push the résumé to
-   * three pages. Its header never separates from its first bullet, and no
-   * bullet splits across the break.
-   */
+  /* Keep a role together: the current two-page variants fit without a split
+     heading, and the CI PDF checks enforce the two-page limit. */
+  .resume .role {
+    break-inside: avoid;
+  }
+
   .resume .role-header {
+    break-inside: avoid;
     break-after: avoid;
   }
 

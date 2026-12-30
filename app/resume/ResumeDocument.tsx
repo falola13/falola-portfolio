@@ -82,6 +82,12 @@ export function ResumeDocument({ variant = "full-stack" }: { variant?: ResumeVar
   const skills = [...stack].sort((a, b) => skillRank(a.label) - skillRank(b.label));
   const projects = projectData.filter((project) => config.projectOrder.includes(project.name)).sort((a, b) => projectRank(a.name) - projectRank(b.name));
   const descriptions: Record<string, string> = config.projectDescriptions;
+  const bulletOrder: Record<string, number[]> = config.roleBulletOrder ?? {};
+  const orderedBullets = (company: string, bullets: string[]) => {
+    const priority = bulletOrder[company] ?? [];
+    const indices = [...new Set([...priority, ...bullets.map((_, i) => i)])];
+    return indices.filter((i) => i >= 0 && i < bullets.length).map((i) => bullets[i]);
+  };
   const links = [
     { label: contact.email, href: `mailto:${contact.email}` },
     contact.phone
@@ -157,7 +163,7 @@ export function ResumeDocument({ variant = "full-stack" }: { variant?: ResumeVar
               </p>
             </div>
             <ul className="mt-1 space-y-0.5">
-              {role.bullets.map((bullet) => (
+              {orderedBullets(role.company, role.bullets).map((bullet) => (
                 <li key={bullet} className="flex gap-2">
                   <span aria-hidden="true">•</span>
                   <span>{bullet}</span>

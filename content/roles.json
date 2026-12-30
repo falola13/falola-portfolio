@@ -9,10 +9,10 @@
       "commitment": "~10 h/week",
       "clients": [],
       "bullets": [
-        "Expanded into full-stack delivery in July 2026, building PostgreSQL schema changes, Supabase edge functions and Next.js features for escrow workflows, buyer verification and adaptive dashboards.",
-        "Built the AI shopping assistant interface, including TrustScore-ranked seller cards, per-search credit billing, balance validation and clear error feedback.",
-        "Led frontend development from 2024: secure transaction flows, dispute and status tracking, a Vite-to-Next.js App Router migration and React Native improvements.",
-        "Implemented database migrations with rollback scripts to support safe schema changes."
+        "Expanded into full-stack delivery in July 2026, building PostgreSQL schema migrations with rollback scripts, Supabase edge functions and Next.js features for escrow workflows, buyer verification and adaptive dashboards.",
+        "Built Finaive's AI shopping assistant interface, displaying TrustScore-ranked seller cards in chat with per-search credit billing, low-balance handling and clear notices when failed searches are not charged.",
+        "Built the live TrustScore overview on user profiles and fixed responsive card layouts on medium-sized screens.",
+        "Led frontend development from 2024: secure transaction and dispute workflows, a Vite-to-Next.js App Router migration and React Native improvements."
       ]
     },
     {
@@ -25,9 +25,12 @@
         "RevHero"
       ],
       "bullets": [
-        "Continued the RevHero engagement after it transferred to RevStar Consulting, expanding from frontend engineering into full-stack delivery.",
-        "Built backend functionality and integrated frontend and backend features for RevHero in collaboration with engineers and product managers.",
-        "Contributed to AI-related product features and supported integration, testing and production releases."
+        "Retained ownership of RevHero's React, Next.js and TypeScript frontend as the AI sales automation engagement moved to RevStar. Delivered full-stack features with cross-functional teams and supported testing and releases.",
+        "Built AI-personalised outreach controls for campaign goals, scraping limits and per-campaign AI messaging.",
+        "Designed an AI credit-cost calculator using deal volumes, message steps and cost per response, with low-balance warnings and a block when credits run out.",
+        "Built email and SMS AI auto-reply controls, which the team later extended with a draft mode requiring human approval before sending.",
+        "Helped lead development of the analytics dashboard, adding shareable filters, charts, data exports and an hours-saved metric.",
+        "Built Pipedrive and HubSpot CRM connection screens for account linking, user mapping and provider switching; contributed to public booking pages, calendar settings and campaign booking."
       ]
     },
     {
@@ -38,10 +41,10 @@
       "current": false,
       "clients": [],
       "bullets": [
-        "Led the end-to-end redesign of RevHero's web application, replacing the original interface with a responsive, consistent design system.",
-        "Rebuilt the frontend using React, Next.js and TypeScript, reducing page load times by over 25%.",
-        "Resolved UI bugs and improved usability, accessibility and consistency across product modules in collaboration with product and UX teams.",
-        "Continued the engagement through RevStar Consulting from October 2025."
+        "Rebuilt the frontend from the first commit using React, Next.js and TypeScript, cutting page load times by over 25% versus the previous version.",
+        "Led a ground-up UI redesign, introducing a responsive design system and resolving UI bugs to improve usability and accessibility.",
+        "Built a drag-and-drop workflow builder for multi-step email, SMS and voicemail campaigns, plus initial email client, phone system, onboarding and billing screens.",
+        "Partnered with product managers and UX designers to align the redesign with user feedback and business goals."
       ]
     },
     {
